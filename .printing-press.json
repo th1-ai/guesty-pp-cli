@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-05-10T15:13:40.743406Z",
+  "printing_press_version": "4.2.2",
+  "api_name": "guesty",
+  "display_name": "Guesty",
+  "cli_name": "guesty-pp-cli",
+  "owner": "piersthackray",
+  "printer": "PiersThackray",
+  "printer_name": "DigiGrowthAgency",
+  "spec_path": "/Users/piers/printing-press/.runstate/claude-cloudbeds-17ed6b99/runs/20260510T150758Z-43afc4e9/spec/guesty.yaml",
+  "spec_format": "internal",
+  "spec_checksum": "sha256:32e182668db797e2348a81d33b14a63ec60e27cb6b4d2cd764c4a64ab2d43db3",
+  "mcp_binary": "guesty-pp-mcp",
+  "mcp_tool_count": 93,
+  "mcp_ready": "full",
+  "api_version": "0.1.0",
+  "auth_type": "oauth2_client_credentials",
+  "auth_env_vars": [
+    "GUESTY_CLIENT_ID",
+    "GUESTY_CLIENT_SECRET"
+  ],
+  "auth_env_var_specs": [
+    {
+      "name": "GUESTY_CLIENT_ID",
+      "kind": "per_call",
+      "required": true,
+      "sensitive": false
+    },
+    {
+      "name": "GUESTY_CLIENT_SECRET",
+      "kind": "per_call",
+      "required": true,
+      "sensitive": true
+    }
+  ],
+  "auth_key_url": "https://open-api-docs.guesty.com/docs/quick-start-guide"
+}

@@ -1,0 +1,121 @@
+{
+  "api": "guesty",
+  "alternatives": [
+    {
+      "name": "DLJRealty/guesty-mcp-server",
+      "url": "https://github.com/DLJRealty/guesty-mcp-server",
+      "language": "JavaScript",
+      "stars": 4,
+      "type": "MCP server",
+      "notes": "Direct overlap on MCP. Single-purpose, no CLI, no SQLite mirror, no OAuth token caching evidence."
+    },
+    {
+      "name": "164investments/guesty-cli",
+      "url": "https://github.com/164investments/guesty-cli",
+      "language": "TypeScript",
+      "stars": 3,
+      "type": "CLI",
+      "notes": "Direct overlap. Small surface; private-org tool, not promoted."
+    },
+    {
+      "name": "MiscMich/guesty-cli",
+      "url": "https://github.com/MiscMich/guesty-cli",
+      "language": "Python",
+      "stars": 3,
+      "type": "CLI",
+      "notes": "Direct overlap. Python; thin wrapper."
+    },
+    {
+      "name": "mkaboldy/guesty-client",
+      "url": "https://github.com/mkaboldy/guesty-client",
+      "language": "PHP",
+      "stars": 1,
+      "type": "client lib",
+      "notes": "Library, not CLI."
+    },
+    {
+      "name": "mihilbabin/guesty_api",
+      "url": "https://github.com/mihilbabin/guesty_api",
+      "language": "Ruby",
+      "stars": 7,
+      "type": "Ruby gem",
+      "notes": "Thin wrapper, not CLI."
+    }
+  ],
+  "novelty_score": 7,
+  "novelty_rationale": "Two CLIs and one MCP server already exist but all are tiny (3-4 stars), single-language, and lack the printing-press stack (Cobra+MCP+SQLite+offline FTS+agent-native I/O from one source). The Cloudbeds CLI in this same library is the comparable proof point.",
+  "recommendation": "proceed",
+  "gap_analysis": [
+    "Existing CLIs/MCP wrap a small subset of endpoints; none cover the full 93-endpoint surface.",
+    "None persist OAuth tokens against the 5-tokens-per-24h cap.",
+    "None offer offline SQLite mirror with FTS5 + dated snapshots.",
+    "None are agent-native (--json, --select, --dry-run, typed exits, MCP tree mirrored from Cobra)."
+  ],
+  "pattern_analysis": [
+    "Guesty's docs are ReadMe.com-hosted; spec download requires auth but can be reconstructed from npm SDK shape (crowd-sniff yielded 93 endpoints).",
+    "OAuth client-credentials with 24h token + 5/day cap is unusual and demands disk-cached tokens.",
+    "Industry PMS API shape (Cloudbeds, Hostaway, Lodgify) maps cleanly; CRUD on properties/listings/reservations/guests with calendar + pricing layered on."
+  ],
+  "narrative": {
+    "quickstart": [
+      {
+        "command": "guesty-pp-cli doctor",
+        "words": [
+          "doctor"
+        ],
+        "description": "Verify auth and connectivity to Guesty"
+      },
+      {
+        "command": "guesty-pp-cli stats",
+        "words": [
+          "stats"
+        ],
+        "description": "Show row counts per resource in the local SQLite mirror"
+      },
+      {
+        "command": "guesty-pp-cli health",
+        "words": [
+          "health"
+        ],
+        "description": "Per-resource sync recency"
+      },
+      {
+        "command": "guesty-pp-cli search villa",
+        "words": [
+          "search"
+        ],
+        "description": "FTS5 search across the local mirror"
+      }
+    ],
+    "recipes": [
+      {
+        "command": "guesty-pp-cli stats --json",
+        "words": [
+          "stats"
+        ],
+        "description": "Counts as agent-friendly JSON"
+      },
+      {
+        "command": "guesty-pp-cli health --json",
+        "words": [
+          "health"
+        ],
+        "description": "Per-resource freshness as JSON"
+      },
+      {
+        "command": "guesty-pp-cli stale --days 7",
+        "words": [
+          "stale"
+        ],
+        "description": "List rows that have not been re-synced in 7+ days"
+      },
+      {
+        "command": "guesty-pp-cli which list",
+        "words": [
+          "which"
+        ],
+        "description": "Discover which Cobra command implements a capability"
+      }
+    ]
+  }
+}

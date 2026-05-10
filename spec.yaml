@@ -1,0 +1,1323 @@
+name: guesty
+description: Discovered API spec for guesty (crowd-sniff)
+version: 0.1.0
+base_url: https://open-api.guesty.com/v1
+spec_source: community
+auth:
+  type: oauth2_client_credentials
+  token_url: https://open-api.guesty.com/oauth2/token
+  token_request_format: json
+  token_request_body:
+    grant_type: client_credentials
+    scope: open-api
+  header: Authorization
+  format: Bearer {token}
+  token_ttl_seconds: 86400
+  token_cap_per_day: 5
+  env_vars:
+  - GUESTY_CLIENT_ID
+  - GUESTY_CLIENT_SECRET
+  env_var_specs:
+  - name: GUESTY_CLIENT_ID
+    kind: per_call
+    required: true
+    sensitive: false
+    inferred: false
+  - name: GUESTY_CLIENT_SECRET
+    kind: per_call
+    required: true
+    sensitive: true
+    inferred: false
+  in: header
+  key_url: https://open-api-docs.guesty.com/docs/quick-start-guide
+  caching_policy: persist token to ~/.config/guesty-pp-cli/token.json with expires_at;
+    refresh only on expiry to stay under 5/day cap
+config:
+  format: toml
+  path: ~/.config/guesty-pp-cli/config.toml
+resources:
+  additional-fees:
+    description: Operations on account
+    endpoints:
+      create_account:
+        method: POST
+        path: /v1/additional-fees/account
+        description: POST /v1/additional-fees/account
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_amount:
+        method: POST
+        path: /v1/additional-fees/quotes/{id}/amount
+        description: POST /v1/additional-fees/quotes/{id}/amount
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_listing:
+        method: POST
+        path: /v1/additional-fees/listing/{id}
+        description: POST /v1/additional-fees/listing/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_upsells:
+        method: POST
+        path: /v1/additional-fees/inquiries/{id}/upsells
+        description: POST /v1/additional-fees/inquiries/{id}/upsells
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_additional_fees:
+        method: DELETE
+        path: /v1/additional-fees/{id}
+        description: DELETE /v1/additional-fees/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_additional_fees:
+        method: PATCH
+        path: /v1/additional-fees/{id}
+        description: PATCH /v1/additional-fees/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  address:
+    description: Operations on geocode
+    endpoints:
+      create_geocode:
+        method: POST
+        path: /v1/address/geocode
+        description: POST /v1/address/geocode
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_complex:
+        method: PUT
+        path: /v1/address/{id}/update/complex
+        description: PUT /v1/address/{id}/update/complex
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_update:
+        method: PUT
+        path: /v1/address/{id}/update
+        description: PUT /v1/address/{id}/update
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  availability-pricing:
+    description: Operations on listings
+    endpoints:
+      update_listings:
+        method: PUT
+        path: /v1/availability-pricing/api/calendar/listings/{id}
+        description: PUT /v1/availability-pricing/api/calendar/listings/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  channel-commission:
+    description: Operations on account
+    endpoints:
+      update_account:
+        method: PUT
+        path: /v1/channel-commission/account
+        description: PUT /v1/channel-commission/account
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_listings:
+        method: PUT
+        path: /v1/channel-commission/listings
+        description: PUT /v1/channel-commission/listings
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  contacts:
+    description: Operations on contacts
+    endpoints:
+      create_contacts:
+        method: POST
+        path: /v1/contacts
+        description: POST /v1/contacts
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_contacts:
+        method: DELETE
+        path: /v1/contacts/{id}
+        description: DELETE /v1/contacts/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_contacts:
+        method: PUT
+        path: /v1/contacts/{id}
+        description: PUT /v1/contacts/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  expenses-api:
+    description: Operations on expenses
+    endpoints:
+      create_attachments:
+        method: POST
+        path: /v1/expenses-api/expenses/{id}/attachments
+        description: POST /v1/expenses-api/expenses/{id}/attachments
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_expenses:
+        method: POST
+        path: /v1/expenses-api/expenses
+        description: POST /v1/expenses-api/expenses
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_attachments:
+        method: DELETE
+        path: /v1/expenses-api/expenses/{id}/attachments/{id}
+        description: DELETE /v1/expenses-api/expenses/{id}/attachments/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  guests:
+    description: Operations on payment-methods
+    endpoints:
+      create_payment_methods:
+        method: POST
+        path: /v1/guests/{id}/payment-methods
+        description: POST /v1/guests/{id}/payment-methods
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  icalendar-api:
+    description: Operations on exported-calendars
+    endpoints:
+      create_exported_calendars:
+        method: POST
+        path: /v1/icalendar-api/exported-calendars
+        description: POST /v1/icalendar-api/exported-calendars
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_imported_calendars:
+        method: POST
+        path: /v1/icalendar-api/imported-calendars
+        description: POST /v1/icalendar-api/imported-calendars
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_pause:
+        method: POST
+        path: /v1/icalendar-api/imported-calendars/{id}/pause
+        description: POST /v1/icalendar-api/imported-calendars/{id}/pause
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_resume:
+        method: POST
+        path: /v1/icalendar-api/imported-calendars/{id}/resume
+        description: POST /v1/icalendar-api/imported-calendars/{id}/resume
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_exported_calendars:
+        method: DELETE
+        path: /v1/icalendar-api/exported-calendars/{id}
+        description: DELETE /v1/icalendar-api/exported-calendars/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_imported_calendars:
+        method: DELETE
+        path: /v1/icalendar-api/imported-calendars/{id}
+        description: DELETE /v1/icalendar-api/imported-calendars/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_exported_calendars:
+        method: PUT
+        path: /v1/icalendar-api/exported-calendars/{id}
+        description: PUT /v1/icalendar-api/exported-calendars/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_imported_calendars:
+        method: PUT
+        path: /v1/icalendar-api/imported-calendars/{id}
+        description: PUT /v1/icalendar-api/imported-calendars/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  integrations:
+    description: Operations on integrations
+    endpoints:
+      create_integrations:
+        method: POST
+        path: /v1/integrations
+        description: POST /v1/integrations
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_integrations:
+        method: PUT
+        path: /v1/integrations/{id}
+        description: PUT /v1/integrations/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  listings.email:
+    description: Operations on listings.email
+    endpoints:
+      create_listings.email:
+        method: POST
+        path: /v1/listings.email
+        description: POST /v1/listings.email
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  marketing:
+    description: Operations on upsert
+    endpoints:
+      create_description_sets:
+        method: POST
+        path: /v1/marketing/description-sets
+        description: POST /v1/marketing/description-sets
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_description_sets:
+        method: DELETE
+        path: /v1/marketing/description-sets/{id}
+        description: DELETE /v1/marketing/description-sets/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_description_sets:
+        method: PUT
+        path: /v1/marketing/description-sets/{id}
+        description: PUT /v1/marketing/description-sets/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_languages:
+        method: PUT
+        path: /v1/marketing/languages/{id}
+        description: PUT /v1/marketing/languages/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_upsert:
+        method: PUT
+        path: /v1/marketing/fields/{id}/upsert
+        description: PUT /v1/marketing/fields/{id}/upsert
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  owners:
+    description: Operations on bulk
+    endpoints:
+      create_bulk:
+        method: POST
+        path: /v1/owners/bulk
+        description: POST /v1/owners/bulk
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_documents:
+        method: POST
+        path: /v1/owners/{id}/documents
+        description: POST /v1/owners/{id}/documents
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_guest:
+        method: POST
+        path: /v1/owners/{id}/guest
+        description: POST /v1/owners/{id}/guest
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_owners:
+        method: POST
+        path: /v1/owners
+        description: POST /v1/owners
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_documents:
+        method: DELETE
+        path: /v1/owners/{id}/documents/{id}
+        description: DELETE /v1/owners/{id}/documents/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_owners:
+        method: DELETE
+        path: /v1/owners/{id}
+        description: DELETE /v1/owners/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_documents:
+        method: PATCH
+        path: /v1/owners/{id}/documents/{id}
+        description: PATCH /v1/owners/{id}/documents/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_owners:
+        method: PUT
+        path: /v1/owners/{id}
+        description: PUT /v1/owners/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_ownerships:
+        method: PUT
+        path: /v1/owners/listings/{id}/ownerships
+        description: PUT /v1/owners/listings/{id}/ownerships
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  payment-providers:
+    description: Operations on assign-listings
+    endpoints:
+      create_assign_listings:
+        method: POST
+        path: /v1/payment-providers/{id}/assign-listings
+        description: POST /v1/payment-providers/{id}/assign-listings
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  properties:
+    description: Operations on add
+    endpoints:
+      create_add:
+        method: POST
+        path: /v1/properties/spaces/unit-type/{id}/add
+        description: POST /v1/properties/spaces/unit-type/{id}/add
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_edit:
+        method: POST
+        path: /v1/properties/spaces/space/{id}/edit
+        description: POST /v1/properties/spaces/space/{id}/edit
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_house_rules:
+        method: POST
+        path: /v1/properties/house-rules
+        description: POST /v1/properties/house-rules
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_remove:
+        method: POST
+        path: /v1/properties/spaces/space/{id}/remove
+        description: POST /v1/properties/spaces/space/{id}/remove
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_details:
+        method: PATCH
+        path: /v1/properties/spaces/space/{id}/details
+        description: PATCH /v1/properties/spaces/space/{id}/details
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_unit_type:
+        method: PUT
+        path: /v1/properties/house-rules/unit-type/{id}
+        description: PUT /v1/properties/house-rules/unit-type/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  properties-api:
+    description: Operations on amenities
+    endpoints:
+      create_complexes:
+        method: POST
+        path: /v1/properties-api/complexes
+        description: POST /v1/properties-api/complexes
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_external_links:
+        method: POST
+        path: /v1/properties-api/listing-settings/external-links/{id}
+        description: POST /v1/properties-api/listing-settings/external-links/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_group:
+        method: POST
+        path: /v1/properties-api/groups/group
+        description: POST /v1/properties-api/groups/group
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_order:
+        method: POST
+        path: /v1/properties-api/property-photos/property-photos/{id}/order
+        description: POST /v1/properties-api/property-photos/property-photos/{id}/order
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_property_photos:
+        method: POST
+        path: /v1/properties-api/property-photos/property-photos/{id}
+        description: POST /v1/properties-api/property-photos/property-photos/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_virtual_tour:
+        method: POST
+        path: /v1/properties-api/property-media/virtual-tour/{id}
+        description: POST /v1/properties-api/property-media/virtual-tour/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_complexes:
+        method: DELETE
+        path: /v1/properties-api/complexes/{id}
+        description: DELETE /v1/properties-api/complexes/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_external_links:
+        method: DELETE
+        path: /v1/properties-api/listing-settings/external-links/{id}/{id}
+        description: DELETE /v1/properties-api/listing-settings/external-links/{id}/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_group:
+        method: DELETE
+        path: /v1/properties-api/groups/group/{id}
+        description: DELETE /v1/properties-api/groups/group/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_virtual_tour:
+        method: DELETE
+        path: /v1/properties-api/property-media/virtual-tour/{id}
+        description: DELETE /v1/properties-api/property-media/virtual-tour/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_amenities:
+        method: PUT
+        path: /v1/properties-api/amenities/{id}
+        description: PUT /v1/properties-api/amenities/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_assign:
+        method: PUT
+        path: /v1/properties-api/complexes/{id}/assign
+        description: PUT /v1/properties-api/complexes/{id}/assign
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_complexes:
+        method: PUT
+        path: /v1/properties-api/complexes/{id}
+        description: PUT /v1/properties-api/complexes/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_custom_fields:
+        method: PUT
+        path: /v1/properties-api/custom-fields/{id}
+        description: PUT /v1/properties-api/custom-fields/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_external_links:
+        method: PUT
+        path: /v1/properties-api/listing-settings/external-links/{id}/{id}
+        description: PUT /v1/properties-api/listing-settings/external-links/{id}/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_group:
+        method: PATCH
+        path: /v1/properties-api/groups/group/{id}
+        description: PATCH /v1/properties-api/groups/group/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_order:
+        method: PUT
+        path: /v1/properties-api/listing-settings/external-links/{id}/order
+        description: PUT /v1/properties-api/listing-settings/external-links/{id}/order
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_unassign:
+        method: PUT
+        path: /v1/properties-api/complexes/{id}/unassign
+        description: PUT /v1/properties-api/complexes/{id}/unassign
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_virtual_tour:
+        method: PUT
+        path: /v1/properties-api/property-media/virtual-tour/{id}
+        description: PUT /v1/properties-api/property-media/virtual-tour/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  quotes:
+    description: Operations on quotes
+    endpoints:
+      create_coupons:
+        method: POST
+        path: /v1/quotes/{id}/coupons
+        description: POST /v1/quotes/{id}/coupons
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_multiple:
+        method: POST
+        path: /v1/quotes/multiple
+        description: POST /v1/quotes/multiple
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      create_quotes:
+        method: POST
+        path: /v1/quotes
+        description: POST /v1/quotes
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  rm-rate-plans-ext:
+    description: Operations on rate-plans
+    endpoints:
+      create_rate_plans:
+        method: POST
+        path: /v1/rm-rate-plans-ext/rate-plans
+        description: POST /v1/rm-rate-plans-ext/rate-plans
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_rate_plans:
+        method: DELETE
+        path: /v1/rm-rate-plans-ext/rate-plans/{id}
+        description: DELETE /v1/rm-rate-plans-ext/rate-plans/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_rate_plans:
+        method: PUT
+        path: /v1/rm-rate-plans-ext/rate-plans/{id}
+        description: PUT /v1/rm-rate-plans-ext/rate-plans/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_rate_plans_2:
+        method: PATCH
+        path: /v1/rm-rate-plans-ext/rate-plans/{id}
+        description: PATCH /v1/rm-rate-plans-ext/rate-plans/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  saved-replies:
+    description: Operations on saved-replies
+    endpoints:
+      create_saved_replies:
+        method: POST
+        path: /v1/saved-replies
+        description: POST /v1/saved-replies
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_saved_replies:
+        method: PUT
+        path: /v1/saved-replies/{id}
+        description: PUT /v1/saved-replies/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  taxes:
+    description: Operations on taxes
+    endpoints:
+      create_taxes:
+        method: POST
+        path: /v1/taxes
+        description: POST /v1/taxes
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_taxes:
+        method: DELETE
+        path: /v1/taxes/{id}
+        description: DELETE /v1/taxes/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_level_configurations:
+        method: PUT
+        path: /v1/taxes/level-configurations
+        description: PUT /v1/taxes/level-configurations
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_taxes:
+        method: PATCH
+        path: /v1/taxes/{id}
+        description: PATCH /v1/taxes/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  user-scope:
+    description: Operations on assign
+    endpoints:
+      create_assign:
+        method: POST
+        path: /v1/user-scope/assign
+        description: POST /v1/user-scope/assign
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  users:
+    description: Operations on users
+    endpoints:
+      create_users:
+        method: POST
+        path: /v1/users
+        description: POST /v1/users
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_users:
+        method: DELETE
+        path: /v1/users/{id}
+        description: DELETE /v1/users/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_users:
+        method: PUT
+        path: /v1/users/{id}
+        description: PUT /v1/users/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  views:
+    description: Operations on views
+    endpoints:
+      create_views:
+        method: POST
+        path: /v1/views
+        description: POST /v1/views
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_views:
+        method: DELETE
+        path: /v1/views/{id}
+        description: DELETE /v1/views/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_views:
+        method: PUT
+        path: /v1/views/{id}
+        description: PUT /v1/views/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+  webhooks:
+    description: Operations on webhooks
+    endpoints:
+      create_webhooks:
+        method: POST
+        path: /v1/webhooks
+        description: POST /v1/webhooks
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      delete_webhooks:
+        method: DELETE
+        path: /v1/webhooks/{id}
+        description: DELETE /v1/webhooks/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+      update_webhooks:
+        method: PUT
+        path: /v1/webhooks/{id}
+        description: PUT /v1/webhooks/{id}
+        params: []
+        body: []
+        response:
+          type: ''
+          item: ''
+        pagination: null
+        meta:
+          source_count: '1'
+          source_tier: community-sdk
+types: {}
+mcp:
+  transport:
+  - stdio
+  - http
+  orchestration: code
+  endpoint_tools: hidden

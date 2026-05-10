@@ -1,0 +1,46 @@
+{
+  "manifest_version": "0.3",
+  "name": "guesty-pp-mcp",
+  "display_name": "Guesty",
+  "version": "4.2.2",
+  "description": "Guesty API surface as MCP tools.",
+  "author": {
+    "name": "CLI Printing Press"
+  },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "binary",
+    "entry_point": "bin/guesty-pp-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/bin/guesty-pp-mcp",
+      "args": [],
+      "env": {
+        "GUESTY_CLIENT_ID": "${user_config.guesty_client_id}",
+        "GUESTY_CLIENT_SECRET": "${user_config.guesty_client_secret}"
+      }
+    }
+  },
+  "user_config": {
+    "guesty_client_id": {
+      "type": "string",
+      "title": "GUESTY_CLIENT_ID",
+      "description": "Sets GUESTY_CLIENT_ID for the Guesty MCP server. Get a credential from https://open-api-docs.guesty.com/docs/quick-start-guide.",
+      "required": true
+    },
+    "guesty_client_secret": {
+      "type": "string",
+      "title": "GUESTY_CLIENT_SECRET",
+      "description": "Sets GUESTY_CLIENT_SECRET for the Guesty MCP server. Get a credential from https://open-api-docs.guesty.com/docs/quick-start-guide.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=1.0.0",
+    "platforms": [
+      "darwin",
+      "linux",
+      "win32"
+    ]
+  }
+}

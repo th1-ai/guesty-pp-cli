@@ -1,0 +1,20 @@
+{
+  "api": "guesty",
+  "binary_name": "guesty-pp-cli",
+  "module_path": "github.com/mvanhorn/printing-press-library/library/sales-and-crm/guesty",
+  "category": "sales-and-crm",
+  "spec_source": "crowd-sniff (npm SDKs) + manual auth correction",
+  "auth": {
+    "type": "oauth2_client_credentials",
+    "env_vars": ["GUESTY_CLIENT_ID", "GUESTY_CLIENT_SECRET"],
+    "token_url": "https://open-api.guesty.com/oauth2/token",
+    "ttl_seconds": 86400,
+    "rate_limit": "5 tokens per 24h per API key — token MUST be persisted and reused"
+  },
+  "base_url": "https://open-api.guesty.com/v1",
+  "known_gaps": [
+    "Reservations endpoints not discovered by crowd-sniff (npm SDKs lack them or wrap differently). Fill via browser-sniff or manual spec edit when a Guesty session is available.",
+    "Messages/conversations not discovered.",
+    "Calendar/availability only 1 endpoint discovered."
+  ]
+}
